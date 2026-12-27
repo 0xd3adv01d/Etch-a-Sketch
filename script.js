@@ -1,4 +1,4 @@
-const button = document.querySelector("button");
+const button = document.querySelector(".getInput");
 const input = document.querySelector("input");
 const container = document.querySelector(".container");
 
@@ -22,6 +22,10 @@ function createGride (){
         const grides = document.querySelectorAll(".row");
         grides.forEach((g)=>{g.addEventListener("mouseover", evt => {
             evt.target.style.backgroundColor = "black";
+            if (Number(evt.target.style.opacity) < 1){
+                evt.target.style.opacity = Number(evt.target.style.opacity) + 0.1;
+                console.log(evt.target.style.opacity)
+            }
         })})
     }
 }
