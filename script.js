@@ -2,6 +2,15 @@ const button = document.querySelector(".getInput");
 const input = document.querySelector("input");
 const container = document.querySelector(".container");
 
+const black = document.querySelector(".black");
+const randomColor = document.querySelector(".randomColor");
+const pgvDark = document.querySelector(".pgvDark");
+let mode = 1;
+
+function random (){
+    return Math.floor(Math.random()* 256);
+}
+
 function createGride (){
     if (isNaN(input.value) || Number(input.value) > 100 || Number(input.value) < 1 || Number(input.value) % 1 !== 0){
         alert("please enter number between 1 and 100 ! ");
@@ -21,15 +30,27 @@ function createGride (){
         }
         const grides = document.querySelectorAll(".row");
         grides.forEach((g)=>{g.addEventListener("mouseover", evt => {
-            evt.target.style.backgroundColor = "black";
-            if (Number(evt.target.style.opacity) < 1){
-                evt.target.style.opacity = Number(evt.target.style.opacity) + 0.1;
-                console.log(evt.target.style.opacity)
+            if (mode == 1){
+                evt.target.style.backgroundColor = "black";
+            }
+            else if(mode == 2){
+                evt.target.style.backgroundColor = `rgb(${random()}, ${random()}, ${random()})`
+            }
+            else if(mode == 3){
+                if (Number(evt.target.style.opacity) < 1){
+                    evt.target.style.backgroundColor = "black";
+                    evt.target.style.opacity = Number(evt.target.style.opacity) + 0.1;
+                    console.log(evt.target.style.opacity)
+                }
             }
         })})
     }
 }
 
 button.addEventListener("click", createGride);
+
+black.addEventListener("click", ()=>{mode = 1});
+randomColor.addEventListener("click", ()=>{mode = 2});
+pgvDark.addEventListener("click", ()=>{mode = 3});
 
 
